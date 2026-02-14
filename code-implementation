@@ -1,0 +1,20 @@
+from mlxtend.frequent_patterns import apriori, association_rules
+import pandas as pd
+
+dataset = [
+    ['Bread','Milk'],
+    ['Bread','Diaper','Beer','Eggs'],
+    ['Milk','Diaper','Beer','Cola'],
+    ['Bread','Milk','Diaper','Beer'],
+    ['Bread','Milk','Diaper','Cola']
+]
+
+from mlxtend.preprocessing import TransactionEncoder
+te = TransactionEncoder()
+df = pd.DataFrame(te.fit(dataset).transform(dataset), columns=te.columns_)
+
+frequent = apriori(df, min_support=0.6, use_colnames=True)
+rules = association_rules(frequent, metric="confidence", min_threshold=0.7)
+
+print(frequent)
+print(rules)
